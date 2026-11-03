@@ -160,7 +160,7 @@ describe("GET /privacy — content matches PRIVACY.md", () => {
   it("renders the support contact", async () => {
     const html = await renderPage();
 
-    expect(html).toContain("support@creditguardhq.com");
+    expect(html).toContain("hello@backdesk.com.au");
     expect(html).toContain(
       "<h2>13. Contact</h2>",
     );

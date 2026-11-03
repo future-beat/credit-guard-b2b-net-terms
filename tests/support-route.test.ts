@@ -53,7 +53,7 @@ const REPO_ROOT = path.resolve(
 );
 const ROUTE_FILE = path.join(REPO_ROOT, "app", "routes", "support.tsx");
 
-const SUPPORT_ADDRESS = "support@creditguardhq.com";
+const SUPPORT_ADDRESS = "hello@backdesk.com.au";
 
 /** Every relative specifier this module pulls in, static or dynamic. */
 function relativeImportsOf(source: string): string[] {

@@ -103,7 +103,7 @@ const SUPPORT_HTML = `<!doctype html>
 <p class="lead">Help and frequently asked questions for Credit Guard: B2B Net Terms.</p>
 
 <h2>Contact</h2>
-<p>Email <a href="mailto:support@creditguardhq.com">support@creditguardhq.com</a>. We reply within one business day (AEST).</p>
+<p>Email <a href="mailto:hello@backdesk.com.au">hello@backdesk.com.au</a>. We reply within one business day (AEST).</p>
 <p>So we can answer in one reply, please include:</p>
 <ul>
 <li>your store's .myshopify.com domain</li>
@@ -143,7 +143,7 @@ const SUPPORT_HTML = `<!doctype html>
 <hr />
 <footer>
 <p><a href="/">Credit Guard home</a> · <a href="/privacy">Privacy policy</a></p>
-<p>Support: <a href="mailto:support@creditguardhq.com">support@creditguardhq.com</a></p>
+<p>Support: <a href="mailto:hello@backdesk.com.au">hello@backdesk.com.au</a></p>
 </footer>
 </main>
 </body>

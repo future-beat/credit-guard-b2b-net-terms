@@ -109,7 +109,7 @@ const LANDING_HTML = `<!doctype html>
 <hr />
 <footer>
 <p><a href="/privacy">Privacy policy</a> · <a href="/support">Support</a></p>
-<p>Support: <a href="mailto:support@creditguardhq.com">support@creditguardhq.com</a></p>
+<p>Support: <a href="mailto:hello@backdesk.com.au">hello@backdesk.com.au</a></p>
 </footer>
 </main>
 </body>
