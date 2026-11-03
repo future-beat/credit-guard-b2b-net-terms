@@ -3,7 +3,7 @@
 **Last updated:** 3 November 2026
 **Application:** Credit Guard: B2B Net Terms ("Credit Guard", "the app")
 **Provider:** Backdesk ("we", "us")
-**Contact:** hello@backdesk.com.au
+**Contact:** support@creditguardhq.com
 
 Credit Guard is a Shopify app that helps merchants control credit risk on B2B
 net-terms sales. It tracks how much each of a merchant's business customers
@@ -214,7 +214,7 @@ Depending on your location, you may have rights to access, correct, delete, or
 restrict the processing of personal data, or to object to it or request its
 portability.
 
-If you are a **merchant**, contact us at hello@backdesk.com.au. Uninstalling
+If you are a **merchant**, contact us at support@creditguardhq.com. Uninstalling
 the app triggers the deletion process described in section 7.
 
 If you are a **customer of a merchant**, that merchant is the data controller;
@@ -238,5 +238,5 @@ change, and material changes will be communicated to merchants.
 
 ## 13. Contact
 
-Questions or requests: **hello@backdesk.com.au**
+Questions or requests: **support@creditguardhq.com**
 Backdesk

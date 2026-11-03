@@ -221,7 +221,7 @@ describe("GET / — factual copy (requirement 1.1.4)", () => {
 
     expect(html).toContain('href="/privacy"');
     expect(html).toContain('href="/support"');
-    expect(html).toContain("hello@backdesk.com.au");
+    expect(html).toContain("support@creditguardhq.com");
   });
 
   it("points installation at a Shopify-owned surface", async () => {
