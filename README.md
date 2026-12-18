@@ -39,7 +39,7 @@ pre-computed:
 
 ## Run it
 
-Needs Node ≥ 20.19, PostgreSQL and the Shopify CLI.
+Needs Node ≥ 22.12, PostgreSQL and the Shopify CLI.
 
 ```shell
 npm install

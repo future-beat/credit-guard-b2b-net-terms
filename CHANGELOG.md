@@ -1,5 +1,76 @@
 # Credit Guard: B2B Net Terms
 
+## 1.0.3 — 2026-12-19
+
+Security release. Dependency upgrade only — no code, schema, scope or Function
+change.
+
+### Security
+
+- `react-router` and `@react-router/*` (dev, fs-routes, node, serve, and the
+  transitive express adapter) 7.18.2 → **7.18.8**, in lockstep. Stays on 7.x.
+  Closes the `react-router` advisories `npm audit` reported for production
+  dependencies: unauthenticated SSR denial of service via route-manifest path
+  expansion, prototype pollution in the vendored turbo-stream deserializer,
+  XSS in meta-refresh attributes, an open redirect via a tab character in
+  `redirect()` paths, ReDoS in `matchPath`/`matchRoutes`, and a cross-scheme
+  CSRF bypass in Origin validation. The advisories' floor is 7.18.5; 7.18.8 is
+  the version the family's exact-pinned peers resolve together at.
+- `npm audit --omit=dev`: 52 → 47 vulnerable packages; no `react-router` row
+  remains.
+
+## 1.0.2 — 2026-12-19
+
+Security release. Dependency and runtime upgrade only — no schema change, no
+scope change, no Function change, API version still 2026-07.
+
+### Security
+
+- `@shopify/shopify-api` 13.1.0 → **15.1.5** (exact pin, one installed copy).
+- `@shopify/shopify-app-react-router` 1.2.1 → **4.0.7**.
+- `@shopify/shopify-app-session-storage-prisma` 9.0.1 → **11.0.7** (a
+  peer-range bump; the adapter's code is byte-identical, and no migration).
+- Fixes, as listed in Shopify's 2026-12-18 developer notice: session-token
+  validation, POS session tokens, error-boundary output encoding, app-proxy
+  signatures and REST resource IDs. There are no backports for older majors.
+  Advisories (Shopify/shopify-app-js): GHSA-mjjm-q3mf-5wjg and
+  GHSA-5qpw-4jjg-4fwm (high, session tokens), GHSA-v44q-8jp9-8wg6,
+  GHSA-r8hc-xqqh-wh38 and GHSA-3cmw-hj8x-7729 (medium). `npm audit` never
+  flagged the old versions, so the evidence for the fix is the installed
+  version floor, not an audit row disappearing. This app has no
+  app-proxy, POS, Flow or REST call site; those paths are closed at library
+  level all the same.
+
+### Changed
+
+- **Node 22 runtime.** The production image is `node:22-alpine` and the
+  `engines` floor is `>=22.12` (both libraries require Node 22).
+- **Polaris web components stay on 1.x.** From 4.0.0 the library defaults to
+  Polaris 2.x, which restyles the admin UI. The 1.x script URL now lives in
+  `app/polaris-url.ts` and is passed to `shopifyApp()` (the preload `Link`
+  header) and to the shell's `AppProvider`, so the admin UI is unchanged.
+  `tests/polaris-pin.test.ts` guards every home.
+- **The removed non-embedded `AppProvider` is replaced** by a direct Polaris
+  script tag on the error banner and on the `/auth/login` page. The login route
+  itself is unchanged.
+- **Two library behaviours that reach this app.** A `Content-Security-Policy:
+  frame-ancestors` header is now sent on every document rendered through the
+  app's document handler, including requests with no `?shop` (for example
+  `/auth/login`), where it allows only the Shopify admin hosts to frame the
+  page; before, such a request got no policy. The public landing, privacy and
+  support pages return their HTML from their loaders and still send no policy
+  (measured on the built server). And `boundary.error` now renders a thrown
+  response body as plain text rather than HTML.
+
+### Known, out of scope
+
+- `npm audit --omit=dev` still reports two transitive `@shopify/*` rows:
+  `@shopify/shopify-app-session-storage-prisma` (via `prisma` → `effect`; the
+  only fix is Prisma 7, which the adapter's own `^6.19.0` peer range forbids)
+  and `@shopify/shopify_function` (via the extension's graphql-codegen
+  toolchain). Neither is a direct advisory, and both were present before this
+  release.
+
 ## 1.0.1 — 2026-09-10
 
 Hotfix. Closes WINDOWS #30, #31 and #32. No schema change, no scope change, no

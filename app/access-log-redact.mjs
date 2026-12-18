@@ -17,9 +17,10 @@
  *
  * WHY THIS FILE IS `.mjs` AND NOT `.ts`: identical to `sentry-redact.mjs` —
  * `instrument.server.mjs` is loaded by RAW NODE via `NODE_OPTIONS='--import'`
- * before any bundler or loader exists, and production runs Node 20, which has no
- * TypeScript type-stripping. A `.ts` module here would import fine on a dev
- * machine and crash the production server at boot.
+ * before any bundler or loader exists. Production runs the Node 22 image, and
+ * the engines floor (`>=22.12`) does not guarantee TypeScript type-stripping —
+ * only newer 22.x releases strip types by default. A `.ts` module here could
+ * import fine on one machine and crash the server at boot on another.
  *
  * WHY REGEX AND NOT `new URL(...)`: an access-log line is NOT a URL. It is a
  * method, a path-with-query, a status and a duration — and a stack trace is even

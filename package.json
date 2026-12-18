@@ -1,6 +1,6 @@
 {
   "name": "credit-guard",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "Credit limits, checkout credit holds and payment reminders for Shopify B2B net-terms customers.",
   "private": true,
   "license": "MIT",
@@ -27,25 +27,25 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   },
   "dependencies": {
-    "@prisma/client": "^6.16.3",
-    "@react-router/dev": "^7.12.0",
-    "@react-router/fs-routes": "^7.12.0",
-    "@react-router/node": "^7.12.0",
-    "@react-router/serve": "^7.12.0",
+    "@prisma/client": "^6.19.0",
+    "@react-router/dev": "^7.18.8",
+    "@react-router/fs-routes": "^7.18.8",
+    "@react-router/node": "^7.18.8",
+    "@react-router/serve": "^7.18.8",
     "@sentry/react-router": "^10.70.0",
     "@shopify/app-bridge-react": "^4.2.4",
-    "@shopify/shopify-api": "13.1.0",
-    "@shopify/shopify-app-react-router": "^1.1.0",
-    "@shopify/shopify-app-session-storage-prisma": "^9.0.0",
+    "@shopify/shopify-api": "15.1.5",
+    "@shopify/shopify-app-react-router": "^4.0.7",
+    "@shopify/shopify-app-session-storage-prisma": "^11.0.7",
     "isbot": "^5.1.31",
     "node-cron": "^4.6.0",
-    "prisma": "^6.16.3",
+    "prisma": "^6.19.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router": "^7.12.0",
+    "react-router": "^7.18.8",
     "vite-tsconfig-paths": "^6.0.4"
   },
   "devDependencies": {

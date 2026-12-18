@@ -129,7 +129,7 @@ honesty rule, D6-02).
 
 **Prerequisites**
 
-- Node `>=20.19 <22 || >=22.12` (see `package.json` `engines`).
+- Node `>=22.12` (see `package.json` `engines`).
 - A local **PostgreSQL** — this app does not run on SQLite. The Prisma
   datasource is `postgresql` and the code uses Postgres-specific SQL (the sweep
   lease claim is a raw `UPDATE … lockedUntil < now()`).

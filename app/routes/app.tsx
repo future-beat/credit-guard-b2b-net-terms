@@ -9,6 +9,7 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
 import * as Sentry from "@sentry/react-router";
 
+import { POLARIS_URL } from "../polaris-url";
 import { authenticate } from "../shopify.server";
 import { ensureShopActive } from "../services/shop-lifecycle.server";
 import { startBackfill } from "../services/backfill.server";
@@ -73,10 +74,10 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   });
 
   // LNCH-01 subscription gate (D6-01). Pricing is Shopify App Pricing
-  // ("managed pricing"): the plan, its price and the 14-day trial live in the
+  // ("managed pricing"): the plan, its price and its free trial live in the
   // App Store listing, and there is ZERO billing configuration in this repo.
   // `billing.check()` still works without one because
-  // @shopify/shopify-app-react-router@1.2.1 passes
+  // @shopify/shopify-app-react-router@4.0.7 passes
   // `future: { unstable_managedPricingSupport: true }` unconditionally, which
   // is the exact flag @shopify/shopify-api checks before it would otherwise
   // throw "Attempted to look for purchases without billing configs". It reads
@@ -136,7 +137,7 @@ export default function App() {
   const { apiKey } = useLoaderData<typeof loader>();
 
   return (
-    <AppProvider embedded apiKey={apiKey}>
+    <AppProvider apiKey={apiKey} polarisUrl={POLARIS_URL}>
       {/*
         06-UI-SPEC.md § Layout & Navigation Contract → Navigation (BFS 4.1.4).
         Exactly two items: Companies and Settings.
@@ -169,10 +170,11 @@ export default function App() {
  * `boundary.error`, which renders the library's redirect payload. Everything
  * else (loader throw, render crash) gets the documented critical banner.
  *
- * The banner is wrapped in a non-embedded AppProvider because AppProvider is
- * what loads the Polaris web-components script; without it the `s-*` elements
- * here would be undefined and the banner would render invisible. `embedded` is
- * false because the loader failed, so no apiKey is available to boot App Bridge.
+ * No AppProvider here: from 4.x it always boots App Bridge and needs an apiKey,
+ * which a failed loader cannot supply. app/root.tsx loads no Polaris script, so
+ * the banner loads it itself from the shared pin; without it the `s-*` elements
+ * would be undefined and the banner invisible. The tag runs on a server-rendered
+ * first load; on a client-side transition the shell already registered them.
  */
 export function ErrorBoundary() {
   const error = useRouteError();
@@ -182,7 +184,8 @@ export function ErrorBoundary() {
   }
 
   return (
-    <AppProvider embedded={false}>
+    <>
+      <script src={POLARIS_URL} />
       <s-page heading="Credit Guard">
         <s-section>
           <s-banner tone="critical" heading="Credit Guard couldn't load">
@@ -201,7 +204,7 @@ export function ErrorBoundary() {
           </s-banner>
         </s-section>
       </s-page>
-    </AppProvider>
+    </>
   );
 }
 

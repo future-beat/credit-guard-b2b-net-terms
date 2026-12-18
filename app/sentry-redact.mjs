@@ -9,11 +9,12 @@
  *
  * WHY THIS FILE IS `.mjs` AND NOT `.ts`: `instrument.server.mjs` is loaded by
  * RAW NODE via `NODE_OPTIONS='--import ./instrument.server.mjs'`, before any
- * bundler or loader exists — and production runs Node 20 (see Dockerfile), which
- * has no TypeScript type-stripping. A `.ts` module here would import fine on a
- * Node 22 dev machine and crash the production server at boot. Plain ESM with
- * JSDoc types is checked by `tsc` (tsconfig has `allowJs`) and runs everywhere:
- * raw Node, Vite's client bundle, and vitest.
+ * bundler or loader exists. Production runs the Node 22 image (see Dockerfile),
+ * and the engines floor (`>=22.12`) does not guarantee TypeScript type-stripping:
+ * only newer 22.x releases strip types by default. A `.ts` module here could
+ * import fine on one machine and crash the server at boot on another. Plain ESM
+ * with JSDoc types is checked by `tsc` (tsconfig has `allowJs`) and runs
+ * everywhere: raw Node, Vite's client bundle, and vitest.
  *
  * Deliberately imports NOTHING — no Sentry, no app modules — so tests can load
  * it without initialising an SDK, and so importing it from the instrumentation
